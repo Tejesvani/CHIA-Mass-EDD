@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+venv/
+env/
+.venv/
+*.so
+
+# Data files (don't commit large datasets)
+data/raw/*.xlsx
+data/extracted/*.csv
+
+# Credentials & Environment Variables
+*.env
+.env
+profiles.yml
+dbt_project/profiles.yml
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+
+# dbt specific
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
