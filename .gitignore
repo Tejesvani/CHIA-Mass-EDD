@@ -8,8 +8,11 @@ env/
 *.so
 
 # Data files (don't commit large datasets)
-data/raw/*.xlsx
-data/extracted/*.csv
+data/raw/*
+data/extracted/*
+data/metadata/*
+
+airflow/logs/*
 
 # Credentials & Environment Variables
 *.env
