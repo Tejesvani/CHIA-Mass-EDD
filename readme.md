@@ -7,15 +7,22 @@ Data engineering pipeline that extracts Massachusetts Acute Care Hospital Quarte
 
 ## Project Structure
 chia-mass-edd/
+│
+├── airflow/
+│   ├── dags/                # All DAG definitions
+│   └── logs/                # Auto-generated Airflow logs (ignored by git)
+│
+├── scripts/
+│   └── extract_excel.py     # Core ETL logic for Excel → CSV extraction
+│
 ├── data/
-│ ├── raw/              # Original Excel databook from CHIA
-│ └── extracted/        # Extracted CSV files
-├── scripts/            # Python extraction scripts
-├── dbt/                # dbt models and configurations
-├── docs/               # Project documentation
-├── tests/              # Data quality tests
-├── .gitignore
-├── requirements.txt
+│   ├── raw/                 # Source XLSX files
+│   ├── extracted/           # Generated CSV Tables (ignored by git)
+│   └── metadata/            # Metadata JSON (ignored by git)
+│
+├── requirements.txt         # Python dependencies
+├── Dockerfile               # Custom Airflow image
+├── docker-compose.yaml      # Airflow cluster configuration
 └── README.md
 
 

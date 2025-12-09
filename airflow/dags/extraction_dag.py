@@ -9,10 +9,13 @@ import os
 
 # Add your project root to Python path (important for Docker!)
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
-#sys.path.insert(0, PROJECT_ROOT)
+if PROJECT_ROOT not in sys.path:
+    sys.path.append(PROJECT_ROOT)
 
 # Import your extraction function
-from extract_excel import main_extraction
+from scripts.extract_excel import main_extraction
+from scripts.upload_to_s3 import main_upload_s3
+
 
 # Default parameters for the DAG
 default_args = {
@@ -42,6 +45,12 @@ with DAG(
        python_callable=main_extraction,   # Function call to extract_excel.py
    )
 
+   # Task 2 — Upload extracted files + metadata to S3
+   upload_to_s3_task = PythonOperator(
+        task_id="upload_to_s3",
+        python_callable=main_upload_s3,
+    )
 
-   extract_exceldata_task
+   # Set dependencies
+   extract_exceldata_task >> upload_to_s3_task 
 

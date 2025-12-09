@@ -18,6 +18,8 @@ services:
   airflow-webserver:
     build: .
     image: airflow-custom:latest
+    env_file:
+    - .env
     depends_on:
       - airflow-scheduler
       - postgres
@@ -42,6 +44,8 @@ services:
   airflow-scheduler:
     build: .
     image: airflow-custom:latest
+    env_file:
+    - .env
     depends_on:
       - airflow-init
       - redis
@@ -63,6 +67,8 @@ services:
   airflow-worker:
     build: .
     image: airflow-custom:latest
+    env_file:
+    - .env
     depends_on:
       - airflow-init
       - redis
