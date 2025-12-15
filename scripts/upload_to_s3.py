@@ -52,9 +52,9 @@ def upload_metadata(bucket):
 
 
 def main_upload_s3():
-    bucket = os.getenv("EDD_DATA_BUCKET")
+    bucket = os.getenv("S3_BUCKET")
     if not bucket:
-        raise ValueError("Missing environment variable: EDD_DATA_BUCKET")
+        raise ValueError("Missing environment variable: S3_BUCKET")
 
     print("Uploading extracted data...")
     upload_extracted_data(bucket)
