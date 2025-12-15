@@ -14,6 +14,7 @@ SHEET_METADATA = {}       # sheet → metadata title extracted from sheet
 
 
 
+
 def sanitize_filename(name: str) -> str:
     """Convert arbitrary sheet/category names into safe filesystem names."""
     name = re.sub(r"[^A-Za-z0-9_\-]+", "_", str(name).strip())
@@ -36,6 +37,27 @@ def detect_header_row(df: pd.DataFrame) -> int:
 
     return -1
 
+def sanitize_column_name(col: str) -> str:
+    """
+    Convert Excel column headers into Snowflake-safe snake_case names.
+    """
+    col = str(col).strip().lower()
+
+    col = col.replace("%", "pct")
+    col = col.replace("&", "and")
+    col = col.replace("#", "num")
+
+    col = re.sub(r"[^\w]+", "_", col)
+    col = re.sub(r"_+", "_", col).strip("_")
+
+    if not col:
+        col = "col"
+
+    if col[0].isdigit():
+        col = f"c_{col}"
+
+    return col
+
 
 def extract_data_table(df: pd.DataFrame, header_row: int) -> pd.DataFrame:
     """Convert detected header row to columns, then return table below it."""
@@ -43,7 +65,9 @@ def extract_data_table(df: pd.DataFrame, header_row: int) -> pd.DataFrame:
         return pd.DataFrame()
 
     df = df.copy()
-    df.columns = df.iloc[header_row].astype(str)
+    raw_headers = df.iloc[header_row].astype(str)
+    clean_headers = [sanitize_column_name(h) for h in raw_headers]
+    df.columns = clean_headers
 
     table = df.iloc[header_row + 1:].copy()
     table = table.dropna(axis=1, how="all")
