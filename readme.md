@@ -6,6 +6,7 @@ Data engineering pipeline that extracts Massachusetts Acute Care Hospital Quarte
 
 
 ## Project Structure
+```plaintext
 chia-mass-edd/
 │
 ├── airflow/
@@ -24,7 +25,7 @@ chia-mass-edd/
 ├── Dockerfile               # Custom Airflow image
 ├── docker-compose.yaml      # Airflow cluster configuration
 └── README.md
-
+```
 
 ## About the Data
 This project uses the **CMSR-EDD (Case Mix and Severity Report - Emergency Department Database) Quarterly Databook** from the Massachusetts Center for Health Information and Analysis (CHIA). The database consists of treat-and-release ED visits from all acute care hospitals in Massachusetts.
